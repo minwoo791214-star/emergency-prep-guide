@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 집 비상·생필품 비축 계산기 | 3일·7일·30일 정전·한파 대비</title>
+  <meta name="description" content="가족 인원과 버틸 기간(3일·7일·30일)을 고르면 생수·조리 불필요 식량·AA 건전지·보조배터리·은박담요·핫팩·구급함·위생용품을 자동으로 계산해 주는 가정 비축 계산기와 체크리스트, 추천 품목 15종, 보관·점검 팁을 정리했습니다.">
+  <meta name="theme-color" content="#0f2740">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="우리 집 비상·생필품 비축 계산기 | 3일·7일·30일">
+  <meta property="og:description" content="정전·한파·폭설·태풍·단수에 대비해 우리 집에 필요한 비축량을 3일·7일·30일로 계산해 보세요. 계산 결과는 이 브라우저에만 저장됩니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2740'/%3E%3Cpath d='M32 12l16 6.5v11c0 10-6.5 17.5-16 22-9.5-4.5-16-12-16-22v-11z' fill='none' stroke='%23f2b740' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%2377d6ae' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --navy-950:#0a1c2e;
+      --navy-900:#0f2740;
+      --navy-800:#173d61;
+      --navy-700:#22537f;
+      --navy-100:#e3edf5;
+      --navy-50:#f2f7fb;
+      --green-700:#12664b;
+      --green-600:#187a58;
+      --green-500:#23906b;
+      --green-50:#e9f6ef;
+      --green-200:#bfe3d0;
+      --amber-600:#b8720a;
+      --amber-500:#d98a12;
+      --amber-50:#fff6e4;
+      --amber-200:#f6dfae;
+      --ink:#16212e;
+      --muted:#55677a;
+      --line:#d8e3ec;
+      --bg:#f4f7fa;
+      --card:#ffffff;
+      --radius:18px;
+      --shadow:0 4px 18px rgba(15,39,64,.07);
+      --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--font);
+      font-size:15px;
+      line-height:1.65;
+      word-break:keep-all;
+      overflow-wrap:break-word;
+      color-scheme:light;
+    }
+    img,svg{display:block;max-width:100%}
+    h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+    ul,ol{padding:0;list-style:none}
+    button{font-family:inherit}
+    a{color:inherit}
+    [hidden]{display:none !important}
+    :focus-visible{outline:3px solid rgba(35,144,107,.45);outline-offset:2px}
+    .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+    section[id]{scroll-margin-top:76px}
+    .ico{width:24px;height:24px;flex:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* ── Header ───────────────────────────── */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+    .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--navy-900);min-width:0}
+    .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--navy-800),var(--green-600));color:#fff;display:grid;place-items:center;flex:none}
+    .brand-mark .ico{width:20px;height:20px}
+    .brand-text strong{display:block;font-size:15px;line-height:1.2;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+    .brand-text small{display:block;font-size:11px;color:var(--muted);line-height:1.25;white-space:nowrap}
+    .site-nav{display:flex;gap:2px;flex:none}
+    .site-nav a{font-size:13px;font-weight:700;color:var(--navy-800);text-decoration:none;padding:8px 8px;border-radius:8px;white-space:nowrap}
+    .site-nav a:hover{background:var(--navy-50)}
+    @media (max-width:600px){
+      .nav-tips{display:none}
+      .brand-text small{display:none}
+      .site-nav a{padding:8px 7px;font-size:12.5px}
+    }
+
+    /* ── Top disclosure ───────────────────── */
+    .top-disclosure{background:var(--amber-50);border-bottom:1px solid var(--amber-200)}
+    .top-disclosure .wrap{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 0;font-size:13px;line-height:1.45;font-weight:700;color:#6b4a08;text-align:center}
+    .top-disclosure .ico{width:16px;height:16px;color:var(--amber-600)}
+
+    /* ── Hero ─────────────────────────────── */
+    .hero{padding:26px 0 4px}
+    .hero-panel{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(135deg,#0f2740 0%,#143a5c 58%,#17624c 135%);color:#fff;padding:34px 30px 30px;box-shadow:0 20px 44px -20px rgba(15,39,64,.5)}
+    .hero-panel::before,.hero-panel::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+    .hero-panel::before{width:340px;height:340px;right:-120px;top:-150px;background:radial-gradient(circle,rgba(35,144,107,.45),transparent 68%)}
+    .hero-panel::after{width:280px;height:280px;left:38%;bottom:-190px;background:radial-gradient(circle,rgba(217,138,18,.28),transparent 68%)}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:26px;align-items:center}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#ffe0a6;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+    .hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#f2b740}
+    .hero h1{margin-top:14px;font-size:clamp(26px,4.4vw,40px);line-height:1.24;letter-spacing:-.03em;font-weight:800}
+    .hero h1 span{color:#8fe0bf}
+    .hero-lead{margin-top:12px;font-size:15.5px;line-height:1.72;color:rgba(255,255,255,.88);max-width:600px}
+    .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .hero-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#eaf3fb;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px}
+    .hero-chip .ico{width:15px;height:15px;color:#8fe0bf}
+    .hero-note{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.68);line-height:1.6}
+    .hero-kit{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}
+    .hero-kit-title{font-size:12px;font-weight:800;letter-spacing:.06em;color:#9fd9c0;margin-bottom:10px}
+    .hero-kit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .hero-kit-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.08);font-size:11.5px;font-weight:700;color:#eaf3fb;text-align:center;line-height:1.3}
+    .hero-kit-item .ico{width:22px;height:22px;color:#ffe0a6}
+    @media (max-width:780px){
+      .hero-panel{padding:26px 20px 24px;border-radius:20px}
+      .hero-inner{grid-template-columns:1fr;gap:18px}
+      .hero-kit{display:none}
+      .hero-lead{font-size:14.5px}
+    }
+
+    /* ── Sections ─────────────────────────── */
+    .section{padding:34px 0 6px}
+    .section-head{margin-bottom:16px}
+    .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--green-700);margin-bottom:6px}
+    .kicker::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--green-500)}
+    h2{font-size:clamp(22px,3.2vw,30px);line-height:1.3;letter-spacing:-.025em;font-weight:800;color:var(--navy-900)}
+    .section-desc{margin-top:6px;color:var(--muted);font-size:14.5px;line-height:1.65}
+
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+
+    /* ── Calculator ───────────────────────── */
+    .calc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+    .control-panel{display:flex;flex-direction:column;gap:20px}
+    .field-label{display:block;font-size:13px;font-weight:800;color:var(--navy-800);margin-bottom:8px;letter-spacing:-.01em}
+    fieldset.field{border:0;padding:0;margin:0;min-width:0}
+    legend.field-label{padding:0}
+    .stepper-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .stepper{display:inline-flex;align-items:center;gap:4px;background:var(--navy-50);border:1px solid var(--line);border-radius:14px;padding:4px}
+    .step-btn{width:46px;height:46px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--navy-800);font-size:22px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+    .step-btn:hover:not(:disabled){background:var(--navy-100)}
+    .step-btn:disabled{opacity:.35;cursor:not-allowed}
+    .step-value{min-width:76px;text-align:center;font-size:22px;font-weight:800;color:var(--navy-900);letter-spacing:-.02em}
+    .quick-people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+    .pill-btn{height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy-800);font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
+    .pill-btn:hover{background:var(--navy-50)}
+    .pill-btn[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+    .segment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .seg-btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:17px;font-weight:800;color:var(--navy-900);letter-spacing:-.02em;transition:.15s}
+    .seg-btn small{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+    .seg-btn:hover{background:var(--navy-50)}
+    .seg-btn[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff;box-shadow:0 6px 14px -8px rgba(15,39,64,.6)}
+    .seg-btn[aria-pressed="true"] small{color:rgba(255,255,255,.72)}
+    .extras-row{display:flex;flex-wrap:wrap;gap:8px}
+    .check-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:var(--navy-900);cursor:pointer;user-select:none;transition:.15s;min-height:44px}
+    .check-chip:hover{background:var(--navy-50)}
+    .check-chip input{width:18px;height:18px;accent-color:var(--green-600);margin:0;flex:none}
+    .check-chip:has(input:checked){background:var(--green-50);border-color:var(--green-500);color:var(--green-700)}
+
+    .result-panel{background:linear-gradient(180deg,#fbfdff 0%,#ffffff 100%)}
+    .result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .result-head .kicker{margin-bottom:0}
+    .result-badge{font-size:12.5px;font-weight:800;color:var(--navy-800);background:var(--navy-50);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .stat{background:var(--navy-50);border:1px solid #dbe7f1;border-radius:14px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:1px;min-width:0}
+    .stat-icon{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--navy-700);display:grid;place-items:center;border:1px solid var(--line);margin-bottom:7px}
+    .stat-icon .ico{width:20px;height:20px}
+    .stat-label{font-size:12px;font-weight:800;color:var(--muted)}
+    .stat-value{font-size:18px;font-weight:800;color:var(--navy-900);letter-spacing:-.02em;line-height:1.32;overflow-wrap:anywhere}
+    .stat-sub{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+    .calc-note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:10px;padding:9px 11px;color:#6b4a08}
+    @media (min-width:620px){.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media (max-width:880px){.calc-grid{grid-template-columns:1fr}}
+
+    /* Checklist */
+    .checklist-panel{margin-top:14px}
+    .checklist-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .checklist-head h3{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--navy-900)}
+    .checklist-sub{margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.55;max-width:560px}
+    .checklist-sub strong{color:var(--green-700)}
+    .progress-wrap{flex:1 1 220px;max-width:320px;min-width:200px}
+    .progress-text{font-size:12.5px;font-weight:800;color:var(--navy-800);margin-bottom:5px}
+    .progress-text span{color:var(--green-700)}
+    .progress-bar{height:8px;border-radius:999px;background:var(--navy-100);overflow:hidden}
+    .progress-fill{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--green-500),#4bbf95);transition:width .25s ease}
+    .btn-reset{margin-top:8px;background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+    .btn-reset:hover{background:var(--navy-50);color:var(--navy-800)}
+    .checklist{display:grid;grid-template-columns:1fr;gap:8px}
+    .check-item{border:1px solid var(--line);border-radius:12px;background:#fff;transition:background .15s,border-color .15s}
+    .check-row{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px 14px;cursor:pointer;min-height:56px}
+    .check-input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+    .check-box{width:24px;height:24px;border-radius:7px;border:2px solid #b7c7d6;flex:none;display:grid;place-items:center;margin-top:1px;background:#fff;transition:.15s}
+    .check-box svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+    .check-input:checked + .check-box{background:var(--green-600);border-color:var(--green-600)}
+    .check-input:checked + .check-box svg{opacity:1}
+    .check-input:focus-visible + .check-box{outline:3px solid rgba(35,144,107,.4);outline-offset:2px}
+    .check-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .check-title{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+    .check-detail{font-size:12.5px;color:var(--muted);line-height:1.55}
+    .check-item.is-done{background:var(--green-50);border-color:var(--green-200)}
+    .check-item.is-done .check-title{color:var(--green-700)}
+    @media (min-width:860px){.checklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    /* ── Principle + products ─────────────── */
+    .principle{background:var(--green-50);border:1px solid var(--green-200);border-left:5px solid var(--green-500);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+    .principle h3{font-size:15px;font-weight:800;color:var(--green-700);letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+    .principle h3 .ico{width:18px;height:18px}
+    .principle ul{display:flex;flex-direction:column;gap:5px}
+    .principle li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.6;color:#274538}
+    .principle li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--green-500)}
+    .principle li strong{color:var(--green-700);font-weight:800}
+
+    .disclosure-box{display:flex;align-items:flex-start;gap:9px;background:var(--amber-50);border:1px solid var(--amber-200);border-left:5px solid var(--amber-500);border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#6b4a08;line-height:1.55;margin-bottom:14px}
+    .disclosure-box .ico{width:18px;height:18px;color:var(--amber-600);margin-top:1px}
+
+    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .filter-btn{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy-800);font-size:13.5px;font-weight:800;cursor:pointer;transition:.15s;letter-spacing:-.01em}
+    .filter-btn:hover{background:var(--navy-50)}
+    .filter-btn .filter-count{font-size:11.5px;font-weight:700;opacity:.7}
+    .filter-btn[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+    .item-count{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .card-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+    .card-icon .ico{width:26px;height:26px}
+    .card[data-cat="radio"] .card-icon{background:#e7f0f8;color:var(--navy-700)}
+    .card[data-cat="food"] .card-icon{background:var(--green-50);color:var(--green-700)}
+    .card[data-cat="warm"] .card-icon{background:var(--amber-50);color:var(--amber-600)}
+    .card[data-cat="kit"] .card-icon{background:#eceffa;color:#4453a8}
+    .card-tags{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+    .card-cat{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--navy-50);border:1px solid var(--line);padding:3px 9px;border-radius:999px;white-space:nowrap}
+    .origin-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-200);border-radius:999px;padding:3px 9px;white-space:nowrap}
+    .origin-badge .ico{width:13px;height:13px}
+    .card h3{font-size:16.5px;line-height:1.38;font-weight:800;letter-spacing:-.02em;color:var(--navy-900)}
+    .card-sub{font-size:13px;color:var(--muted);line-height:1.5;margin-top:-5px}
+    .card-meta{display:flex;flex-direction:column;gap:7px;font-size:13px}
+    .card-meta .row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
+    .card-meta dt{font-size:12px;font-weight:800;color:var(--navy-800);padding-top:1px}
+    .card-meta dd{color:#33465a;line-height:1.58;font-size:13px}
+    .card-meta ul{display:flex;flex-direction:column;gap:2px}
+    .card-meta li{position:relative;padding-left:10px}
+    .card-meta li::before{content:"";position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--green-500)}
+    .card-price{background:var(--navy-50);border-radius:11px;padding:9px 12px;display:flex;flex-direction:column;gap:1px;margin-top:auto}
+    .card-price strong{font-size:15px;font-weight:800;color:var(--navy-900);letter-spacing:-.01em}
+    .card-price span{font-size:11.5px;color:var(--muted);line-height:1.45}
+    .card-action{display:flex;flex-direction:column;gap:5px}
+    .buy-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;letter-spacing:-.01em;line-height:1.35;text-align:center}
+    .buy-btn .ico{width:17px;height:17px}
+    .buy-btn.is-active{background:var(--amber-500);color:#231400;box-shadow:0 2px 0 var(--amber-600)}
+    .buy-btn.is-active:hover{filter:brightness(.97)}
+    .buy-btn.is-pending{background:#eef2f6;color:#67798c;border:1px dashed #b8c7d5;cursor:not-allowed}
+    .card-action-note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.45}
+    .empty-msg{padding:26px;text-align:center;color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+    @media (min-width:620px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+    /* ── Tips ─────────────────────────────── */
+    .tips-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .tip-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 16px 15px;display:flex;gap:12px;align-items:flex-start;min-width:0}
+    .tip-num{width:36px;height:36px;border-radius:11px;background:var(--navy-900);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+    .tip-card:nth-child(3n+2) .tip-num{background:var(--green-600)}
+    .tip-card:nth-child(3n) .tip-num{background:var(--amber-600)}
+    .tip-body h3{font-size:15.5px;font-weight:800;color:var(--navy-900);letter-spacing:-.01em;line-height:1.4}
+    .tip-body p{margin-top:4px;font-size:13.5px;color:#33465a;line-height:1.62}
+    @media (min-width:640px){.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:1020px){.tips-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+    /* ── FAQ ──────────────────────────────── */
+    .faq{display:flex;flex-direction:column;gap:10px}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+    .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;font-weight:800;font-size:15px;color:var(--navy-900);letter-spacing:-.01em;line-height:1.45}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary:hover{background:var(--navy-50)}
+    .faq-mark{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy-50);border:1px solid var(--line);display:grid;place-items:center;color:var(--navy-700);font-weight:800;font-size:17px;line-height:1;transition:.2s}
+    .faq details[open] summary .faq-mark{transform:rotate(45deg);background:var(--green-600);color:#fff;border-color:var(--green-600)}
+    .faq-a{padding:0 17px 17px;font-size:13.8px;line-height:1.72;color:#33465a}
+    .faq-a p + p{margin-top:7px}
+    .faq-a strong{color:var(--navy-900)}
+
+    /* ── Sources ──────────────────────────── */
+    .source-box{background:var(--navy-50);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .source-box h3{font-size:15.5px;font-weight:800;color:var(--navy-900);margin-bottom:8px}
+    .source-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .source-list li{font-size:13px;line-height:1.55;color:#33465a;padding-left:14px;position:relative}
+    .source-list li::before{content:"";position:absolute;left:2px;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--navy-700)}
+    .source-list a{color:var(--navy-700);font-weight:700;text-underline-offset:2px}
+    .source-note{font-size:12.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+    .disclosure-inline{font-size:12.5px;font-weight:700;color:#6b4a08;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:10px;padding:8px 11px;line-height:1.5;margin-top:10px}
+
+    /* ── Footer ───────────────────────────── */
+    .site-footer{margin-top:38px;background:var(--navy-950);color:#bcd0e2;padding:26px 0 34px;font-size:12.5px;line-height:1.7}
+    .site-footer .footer-brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#fff;margin-bottom:8px}
+    .site-footer .footer-brand .ico{width:18px;height:18px;color:#8fe0bf}
+    .site-footer p + p{margin-top:5px}
+    .site-footer .footer-disclosure{color:#ffd992;font-weight:700;margin-top:10px}
+    .site-footer a{color:#cfe3f5;text-underline-offset:2px}
+
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="우리 집 비상·생필품 비축 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <span class="brand-text"><strong>비축 계산기</strong><small>정전·한파 대비 가정 비축 가이드</small></span>
+    </a>
+    <nav class="site-nav" aria-label="페이지 안내">
+      <a href="#calc">계산기</a>
+      <a href="#items">추천 품목</a>
+      <a href="#tips" class="nav-tips">보관·점검</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="top-disclosure" role="note" aria-label="쿠팡 파트너스 대가성 고지">
+  <div class="wrap">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+    <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-panel">
+        <div class="hero-inner">
+          <div>
+            <span class="hero-eyebrow">정전 · 한파 · 폭설 · 태풍 · 단수 대비 가정 비축 가이드</span>
+            <h1 id="hero-title">우리 집 <span>3일 · 7일 · 30일</span><br>비상·생필품 비축 계산기</h1>
+            <p class="hero-lead">가족 수와 버틸 기간을 고르면 물·식량·전원·보온·위생용품을 얼마나 준비하면 좋을지 자동으로 계산해 드립니다. 행정안전부의 ‘비상시 국민행동요령’(72시간·가정 비축 안내)을 참고한 가정용 체크리스트입니다.</p>
+            <div class="hero-chips">
+              <span class="hero-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>3일 · 7일 · 30일</span>
+              <span class="hero-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M17 11h4M19 9v4"/></svg>1~6인 가족</span>
+              <span class="hero-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>서버 전송 없음 · 이 브라우저에만 저장</span>
+            </div>
+            <p class="hero-note">※ 이 페이지는 평소에 조금씩 준비해 두면 좋은 생활 비축 품목을 정리한 참고 자료이며, 가격·재고는 구매 시점에 변동될 수 있습니다.</p>
+          </div>
+          <div class="hero-kit" aria-hidden="true">
+            <div class="hero-kit-title">한 박스에 모아 둘 6가지</div>
+            <div class="hero-kit-grid">
+              <div class="hero-kit-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v2.5l2 2V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V7.5l2-2z"/><path d="M8 12h8M8 16h8"/></svg>생수</div>
+              <div class="hero-kit-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="14" rx="2"/><ellipse cx="12" cy="6" rx="6" ry="2"/><path d="M6 10h12M6 16h12"/></svg>식량</div>
+              <div class="hero-kit-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-4"/><circle cx="8" cy="14" r="2.5"/><path d="M13.5 12.5h5M13.5 15.5h5"/></svg>라디오</div>
+              <div class="hero-kit-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10c2.7 1.5 5.3-1.5 8 0s5.3 1.5 8 0"/></svg>은박담요</div>
+              <div class="hero-kit-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/></svg>구급함</div>
+              <div class="hero-kit-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="15" rx="1.6"/><path d="M10.5 3.5h3V6h-3z"/><path d="M12 10v6M9 13h6"/></svg>건전지</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="section" id="calc" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">STEP 1 · 비축량 계산</span>
+        <h2 id="calc-title">우리 집에는 얼마나 필요할까요?</h2>
+        <p class="section-desc">가족 인원과 버틸 기간을 고르면 아래 결과와 체크리스트가 바로 바뀝니다. 추가 조건(영유아·어르신·반려동물)을 고르면 챙길 항목이 더해집니다.</p>
+      </div>
+
+      <div class="calc-grid">
+        <div class="panel control-panel">
+          <div class="field">
+            <span class="field-label" id="people-label">가족 인원</span>
+            <div class="stepper-row">
+              <div class="stepper" role="group" aria-labelledby="people-label">
+                <button type="button" class="step-btn" id="people-minus" aria-label="인원 줄이기">−</button>
+                <output class="step-value" id="people-value" aria-live="polite">3명</output>
+                <button type="button" class="step-btn" id="people-plus" aria-label="인원 늘리기">+</button>
+              </div>
+            </div>
+            <div class="quick-people" role="group" aria-label="인원 빠른 선택">
+              <button type="button" class="pill-btn" data-people="1" aria-label="1명" aria-pressed="false">1</button>
+              <button type="button" class="pill-btn" data-people="2" aria-label="2명" aria-pressed="false">2</button>
+              <button type="button" class="pill-btn" data-people="3" aria-label="3명" aria-pressed="true">3</button>
+              <button type="button" class="pill-btn" data-people="4" aria-label="4명" aria-pressed="false">4</button>
+              <button type="button" class="pill-btn" data-people="5" aria-label="5명" aria-pressed="false">5</button>
+              <button type="button" class="pill-btn" data-people="6" aria-label="6명" aria-pressed="false">6</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="days-label">버틸 기간</span>
+            <div class="segment" role="group" aria-labelledby="days-label">
+              <button type="button" class="seg-btn" data-days="3" aria-pressed="true">3일<small>72시간</small></button>
+              <button type="button" class="seg-btn" data-days="7" aria-pressed="false">7일<small>1주일</small></button>
+              <button type="button" class="seg-btn" data-days="30" aria-pressed="false">30일<small>1개월</small></button>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">추가로 챙길 가족 (선택)</legend>
+            <div class="extras-row">
+              <label class="check-chip"><input type="checkbox" id="extra-infant"><span>영유아</span></label>
+              <label class="check-chip"><input type="checkbox" id="extra-senior"><span>어르신 · 처방약</span></label>
+              <label class="check-chip"><input type="checkbox" id="extra-pet"><span>반려동물</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="panel result-panel" aria-live="polite" aria-atomic="false">
+          <div class="result-head">
+            <span class="kicker">계산 결과</span>
+            <span class="result-badge" id="result-badge">3인 · 3일 기준</span>
+          </div>
+          <div class="stat-grid" id="stat-grid"></div>
+          <p class="calc-note" id="calc-note">계산 기준: 생수 1인 1일 2~3L · 조리 불필요 식량 1인 1일 3끼(여유 시 4끼) · 보조배터리 10,000mAh 기준. 실제 필요량은 가족 구성과 거주 환경에 맞게 조정하세요.</p>
+        </div>
+      </div>
+
+      <div class="panel checklist-panel">
+        <div class="checklist-head">
+          <div>
+            <h3>비축 체크리스트</h3>
+            <p class="checklist-sub">항목을 누르면 체크됩니다. 체크 상태는 <strong>이 브라우저에만</strong> 저장되며 서버로 전송되지 않습니다. 회원가입·로그인·쿠키 추적 없음.</p>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-text"><span id="progress-count">0 / 0</span> 완료</div>
+            <div class="progress-bar" role="progressbar" aria-label="체크리스트 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span class="progress-fill" id="progress-fill"></span></div>
+            <button type="button" class="btn-reset" id="reset-checks">체크 모두 해제</button>
+          </div>
+        </div>
+        <ul class="checklist" id="checklist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="items" aria-labelledby="items-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">STEP 2 · 추천 품목 15종</span>
+        <h2 id="items-title">비축 목록, 이런 품목으로 골라 봤어요</h2>
+        <p class="section-desc">카테고리별로 골라 볼 수 있습니다. 각 카드에 용도·선정 포인트·보관 주의사항과 <strong>2026.12.24~27 추적 기록 기준</strong> 참고가를 적었습니다. 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인하세요.</p>
+      </div>
+
+      <div class="principle">
+        <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>선정 원칙</h3>
+        <ul>
+          <li><strong>생수(물)는 국내 생산(중국산 제외) 제품만</strong> 소개합니다. (제주 삼다수) — ‘국산(국내 생산) · 중국산 제외’ 배지는 생수 카드에만 표시했습니다.</li>
+          <li>생수 외 품목은 <strong>국내 배송 여부·구성·KC 인증 표기·제조국</strong>을 구매 전 상세페이지에서 확인해 주세요.</li>
+          <li>15개 품목 모두 MRM(@mrm7) 측이 발급한 쿠팡 파트너스(<strong>AF4237168</strong>) 단축 링크를 연결했고, 2026-12-27 09:01(KST) 302 리다이렉트와 lptag=AF4237168을 전수 확인했습니다.</li>
+          <li>2번·3번·15번은 원 품목의 <strong>제휴 링크 생성 제한(판매자 요청)</strong> 또는 <strong>해외배송</strong> 사유로 국내 로켓배송 동종 상품으로 대체했습니다.</li>
+          <li>가격은 <strong>2026.12.24~27 추적 기록 기준</strong> 참고가이며 쿠폰·와우회원가·카드할인·재고에 따라 달라질 수 있습니다. <strong>실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인하세요.</strong></li>
+        </ul>
+      </div>
+
+      <div class="disclosure-box" role="note" aria-label="쿠팡 파트너스 대가성 고지 (상품 섹션)">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+        <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="품목 카테고리 필터" id="filters">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체 <span class="filter-count">15</span></button>
+        <button type="button" class="filter-btn" data-filter="radio" aria-pressed="false">라디오·전원 <span class="filter-count">5</span></button>
+        <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">식수·식량 <span class="filter-count">4</span></button>
+        <button type="button" class="filter-btn" data-filter="warm" aria-pressed="false">보온·구급·위생 <span class="filter-count">4</span></button>
+        <button type="button" class="filter-btn" data-filter="kit" aria-pressed="false">완제품 키트 <span class="filter-count">2</span></button>
+        <span class="item-count" id="item-count" aria-live="polite">15개 품목</span>
+      </div>
+
+      <div class="cards" id="cards"></div>
+      <noscript>
+        <p class="empty-msg">추천 품목 카드와 필터는 JavaScript를 켜야 표시됩니다. 공식 재난 안내는 행정안전부 국민안전24에서 확인해 주세요.</p>
+      </noscript>
+      <p class="section-desc" style="margin-top:12px">※ 표시 가격은 2026.12.24~27 추적 기록 기준 참고가이며 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인하세요. 쿠폰·와우회원가·카드할인은 반영하지 않았고, 상품 사진은 사용하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section class="section" id="tips" aria-labelledby="tips-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">STEP 3 · 보관·점검 팁</span>
+        <h2 id="tips-title">사 두는 것보다, 주기적으로 챙겨 보는 게 중요해요</h2>
+        <p class="section-desc">비축품은 3개월에 한 번씩만 들여다봐도 충전 상태와 유통기한을 놓치지 않습니다.</p>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-num" aria-hidden="true">1</span>
+          <div class="tip-body">
+            <h3>3개월마다 충전·동작 확인</h3>
+            <p>보조배터리는 50~80% 정도 채워 두고, 크랭크 라디오·손전등은 가끔 켜서 잘 작동하는지 확인합니다. 휴대폰 달력에 3개월 알림을 걸어 두면 편합니다.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <span class="tip-num" aria-hidden="true">2</span>
+          <div class="tip-body">
+            <h3>건전지는 본체에서 분리 보관</h3>
+            <p>라디오·손전등에 건전지를 꽂아 둔 채 두면 방전되거나 누액될 수 있습니다. 본체와 건전지를 따로 보관하고, 여분 건전지를 함께 넣어 두세요.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <span class="tip-num" aria-hidden="true">3</span>
+          <div class="tip-body">
+            <h3>유통기한은 6~12개월마다 점검</h3>
+            <p>가까운 기한의 식품부터 평소에 먹고 새것으로 채웁니다. 한 번에 몰아 사기보다 장 볼 때마다 조금씩 늘려 가는 편이 부담이 적습니다.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <span class="tip-num" aria-hidden="true">4</span>
+          <div class="tip-body">
+            <h3>현관 등 눈에 띄는 한곳에 모아 두기</h3>
+            <p>라디오·손전등·구급함·위생용품을 한 박스에 모아 두고, 가족 비상연락처와 만날 장소를 적은 메모도 함께 넣어 두세요. 욕조·양동이에 물을 받아 둘 수 있는지도 떠올려 두면 좋습니다.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <span class="tip-num" aria-hidden="true">5</span>
+          <div class="tip-body">
+            <h3>수신 주파수 미리 맞춰 두기</h3>
+            <p>재난방송은 KBS 1라디오가 담당합니다. 수도권 기준 <strong>FM 97.3MHz / AM 711kHz</strong>이며 지역별로 다릅니다. 거주 지역 주파수를 미리 확인해 라디오에 표시해 두세요.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <span class="tip-num" aria-hidden="true">6</span>
+          <div class="tip-body">
+            <h3>가족과 위치·사용법 공유</h3>
+            <p>아이 손이 닿지 않게 두되, 어르신도 쉽게 꺼낼 수 있는 곳에 둡니다. 크랭크 라디오라면 손발전 손잡이를 한 번 돌려 보며 사용법을 함께 익혀 두세요.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">자주 묻는 질문</span>
+        <h2 id="faq-title">궁금한 점을 모았습니다</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>3일·7일·30일 중 얼마나 준비하면 좋나요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>행정안전부 「비상시 국민행동요령」은 생존배낭에 <strong>2~3일분</strong>의 식수·식량·생필품을, 가정 비축으로는 최소 3일에서 1개월분의 식량·식수를 안내하고 있습니다. 처음에는 <strong>3일(72시간)분</strong>부터 준비하고, 여유가 생길 때 7일·30일로 늘려 잡는 방법을 권합니다.</p>
+            <p>기상 특보가 잦은 지역이나 산간·도서 지역은 7일 이상을 기준으로 잡아 보시고, 한 번에 모두 사기보다 평소 쓰는 품목부터 조금씩 채워 보세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>생수를 1인 1일 2~3L로 잡는 이유는 무엇인가요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>마시는 물만 1인 1일 2L 안팎이 필요하고, 조리와 위생(손 씻기, 식기 닦기 등)까지 생각하면 <strong>3L</strong>가 넉넉합니다. 그래서 계산기는 <strong>최소 2L ~ 권장 3L</strong> 범위로 생수 양과 2L 병 수를 보여 줍니다.</p>
+            <p>단수가 예상되면 욕조나 양동이에 물을 받아 두는 것도 함께 준비해 두세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>크랭크(자가발전) 라디오로 휴대폰도 충전되나요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>충전은 되지만 기대만큼 많지는 않습니다. <strong>크랭크 1분이면 라디오는 약 5~10분</strong> 들을 수 있는 수준이고, <strong>휴대폰은 비상용 소량 충전 수준</strong>입니다(제품과 사용 환경에 따라 다를 수 있습니다).</p>
+            <p>그래서 평소에는 USB로 충전해 두고, 휴대폰 충전은 보조배터리를 기본으로 생각하는 편이 안전합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>재난방송은 어느 주파수로 들어야 하나요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>KBS 1라디오가 재난방송을 담당합니다. <strong>수도권 기준 FM 97.3MHz / AM 711kHz</strong>이며, 지역마다 주파수가 다릅니다. 사는 지역의 KBS 1라디오 주파수를 미리 확인해 라디오에 표시해 두세요.</p>
+            <p>AM은 전파가 멀리 가서 산간·도서 지역에서 유리한 경우가 있습니다. FM이 잘 안 잡히면 AM으로 바꿔 보세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>구급함과 처방약은 어떻게 준비하나요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>구급함은 반창고·소독약·붕대 등 <strong>가정용 기본 응급처치용</strong>으로 준비합니다. 복용 중인 처방약은 임의로 챙기지 말고 <strong>의사·약사와 상담해</strong> 평소 복용량을 기준으로 별도로 준비하세요.</p>
+            <p>6~12개월마다 내용물과 유통기한을 확인해 교체하고, 어린이나 노약자용 약품은 별도로 챙겨 주세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산기 결과와 체크 상태는 어디에 저장되나요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>서버로 보내지 않고, 지금 보고 있는 <strong>브라우저 저장소(localStorage)에만</strong> 저장됩니다. 회원가입·로그인·쿠키 추적이 없으며, 다른 기기나 다른 브라우저와 공유되지 않습니다.</p>
+            <p>브라우저의 기록·사이트 데이터를 지우면 계산 설정과 체크 상태도 함께 지워집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>상품 가격과 링크는 언제 기준인가요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>가격은 <strong>2026.12.24~27 추적 기록 기준</strong> 참고가이며 쿠폰·와우회원가·카드할인·재고에 따라 구매 시점에 변동될 수 있습니다. 쿠팡 상세페이지 직접 접속이 막혀(403) 외부 가격 추적 서비스의 최신 기록값으로 확인했으므로, <strong>실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인</strong>해 주세요.</p>
+            <p>15개 품목 모두 쿠팡 파트너스(<strong>AF4237168</strong>) 단축 링크가 연결되어 있고, ‘쿠팡에서 보기’ 버튼을 누르면 새 창으로 쿠팡 상품 페이지가 열립니다. 2026-12-27 09:01(KST) 모든 링크의 302 리다이렉트 대상과 lptag=AF4237168을 확인했습니다. 9번 보조배터리의 KC 인증번호와 실시간 품절 여부는 구매 전 상세페이지에서 확인해 주세요.</p>
+            <p>2번(원 SUKI)·15번(원 아이템픽 19종)은 판매자 요청으로 제휴 링크 생성이 제한되어, 3번(원 AKRUA)은 해외배송(로켓직구)이라 국내 로켓배송 동종 상품으로 대체했습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>왜 생수에만 ‘국산·중국산 제외’ 표시가 있나요? <span class="faq-mark" aria-hidden="true">+</span></summary>
+          <div class="faq-a">
+            <p>생수는 <strong>국내 생산(중국산 제외)</strong> 제품만 소개한다는 기준을 적용했습니다(제주 삼다수 등).</p>
+            <p>나머지 품목은 판매처와 구성이 바뀔 수 있어, 구매 전 상세페이지에서 국내 배송 여부와 원산지·구성품을 확인해 주세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="section" id="sources" aria-labelledby="sources-title">
+    <div class="wrap">
+      <div class="source-box">
+        <h3 id="sources-title">참고 기준 및 안내</h3>
+        <ul class="source-list">
+          <li>행정안전부 <strong>국민안전24</strong> — 비상시 국민행동요령: <a href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?actsHeaderTitle=%EB%B9%84%EC%83%81%EC%82%AC%ED%83%9C&amp;category=stateOfEmergency&amp;menuSn=4" target="_blank" rel="noopener noreferrer">safekorea.go.kr</a></li>
+          <li>행정안전부 <strong>2026년 비상시 국민행동요령</strong> 홍보책자·리플릿: <a href="https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000015&amp;nttId=128721" target="_blank" rel="noopener noreferrer">mois.go.kr</a></li>
+          <li>KBS 라디오 주파수 안내: <a href="https://radio.kbs.co.kr/frequency.html" target="_blank" rel="noopener noreferrer">radio.kbs.co.kr</a></li>
+        </ul>
+        <div class="source-note">
+          <p>· 이 페이지의 비축량은 일반 가정의 3일·7일·30일 준비를 돕기 위한 참고 추정치이며, 법적 기준이나 의학적 조언이 아닙니다. 실제 필요량은 가족 구성·거주 환경·지자체 안내에 맞게 조정하세요.</p>
+          <p>· 의약품·구급함은 가정용 기본 응급처치용입니다. 복용 중인 처방약은 의사·약사와 상담해 별도로 준비하세요.</p>
+          <p>· 가격·재고·구성은 2026.12.24~27 추적 기록 기준 참고가로 구매 시점에 변동될 수 있습니다. 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인해 주세요.</p>
+          <p>· 이 페이지는 회원가입·서버 전송·쿠키 추적이 없으며, 계산기 설정과 체크 상태는 사용 중인 브라우저에만 저장됩니다.</p>
+        </div>
+        <p class="disclosure-inline">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      우리 집 비상·생필품 비축 계산기
+    </div>
+    <p>정전·한파·폭설·태풍·단수에 대비한 가정용 생활 비축 참고 자료입니다. 공식 재난 안내는 행정안전부 국민안전24와 지자체 안내를 확인해 주세요.</p>
+    <p>가격·재고·구성은 2026.12.24~27 추적 기록 기준 참고가이며, 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인하세요. 상품 사진은 사용하지 않았습니다.</p>
+    <p class="footer-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ──────────────────────────────────────────────────────────────
+     [링크 반영 완료 · 2026-12-27] MRM(@mrm7) 15종 쿠팡 파트너스 제휴 링크 반영.
+     - 계정: 쿠팡 파트너스 AF4237168 · 모든 단축 링크 302 리다이렉트/lptag 확인(2026-12-27 09:01 KST)
+     - 가격: 2026.12.24~27 외부 가격 추적 기록 기준 참고가(쿠팡 상세페이지 직접 확인 불가, 403)
+     - 2·3·15번: 원 품목 링크 생성 제한·해외배송 사유로 국내 로켓배송 동종 상품으로 대체
+     - 4번 제주삼다수에만 원산지 배지(국산(국내 생산) · 중국산 제외) 유지
+     ────────────────────────────────────────────────────────────── */
+  var PRICE_NOTE = '2026.12.24~27 추적 기록 기준 · 변동 가능';
+  var LINK_NOTE = '쿠팡 파트너스 링크 · 새 창으로 열립니다';
+  var LINK_NOTE_ALT = '대체 상품 · 쿠팡 파트너스 링크 · 새 창으로 열립니다';
+  var PRODUCTS = [
+    /* ── 라디오·전원 (5) ─────────────────────────────── */
+    {
+      id: 'coby-cxpr30', cat: 'radio', icon: 'radio',
+      name: '코비 재난대비 휴대용 미니 라디오 CXPR30 (실버)',
+      sub: '건전지식 AM/FM 휴대용 라디오',
+      use: '정전 시 재난방송 청취, 평소 라디오 대용',
+      points: [
+        'AM·FM 수신으로 KBS 1라디오 재난방송을 들을 수 있음',
+        '건전지식이라 조작이 간단해 집 비치·부모님용으로 무난 (리뷰 약 1,000개·4.2, 추적 사이트 집계)'
+      ],
+      caution: '건전지는 본체에서 분리해 보관하고, 여분 AA 건전지를 함께 준비합니다. 블랙 옵션은 품절로 보도되어(폴센트) 실버 판매분 기준이며, 재고·제조국은 구매 전 쿠팡 상세페이지에서 확인하세요.',
+      price: '15,820원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhwfXmMU0', note: LINK_NOTE }
+    },
+    {
+      id: 'suki-crank', cat: 'radio', icon: 'crank',
+      name: '마지노라인 재난방지 다용도 크랭크 라디오 PS-R1100',
+      sub: '크랭크·태양광·USB-C 충전 · AM/FM/SW · 2,000mAh',
+      use: '전원이 끊겨도 손발전·태양광·USB로 쓰는 비상 라디오',
+      points: [
+        'AM·FM·SW(단파) 수신, 크랭크·태양광·USB-C 충전, 내장 배터리 2,000mAh, 390g',
+        '손전등·랜턴·독서등·SOS 사이렌·외부기기 충전 (다나와 스펙 · KC 적합성평가 R-R-Eeu-WB-2 표기)',
+        '원 SUKI 제품(29,800원)은 판매자 요청으로 제휴 링크가 제한되어 국내 로켓배송 동종으로 대체'
+      ],
+      caution: '크랭크 1분에 라디오 약 5~10분, 휴대폰은 비상용 소량 충전 수준입니다(제품·환경에 따라 다름). 평소 USB-C로 충전해 두고, 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '69,000원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhT45X1bM', note: LINK_NOTE_ALT }
+    },
+    {
+      id: 'akrua-lantern', cat: 'radio', icon: 'lantern',
+      name: '자가발전 비상라디오 다기능 재난용 랜턴 라디오',
+      sub: '수동발전·태양광 충전 · SOS 손전등 겸용',
+      use: '정전 시 조명을 겸하는 비상 라디오',
+      points: [
+        '크랭크(수동발전)·태양광 충전, SOS 손전등·랜턴 겸용',
+        '원 AKRUA 제품(29,900원)은 해외배송(로켓직구, 약 2주)이라 국내 로켓배송 동종으로 대체',
+        '최근 30일 기록가 49,900~56,900원(최저 49,900원, 4UPrice)'
+      ],
+      caution: '상세 구성·리뷰·제조국은 구매 전 쿠팡 상세페이지에서 확인하세요. 추적 사이트에는 로켓배송(국내)으로 표기되어 있으나 배송 유형은 결제 전 한 번 더 확인하세요.',
+      price: '56,900원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhVMpnlOC', note: LINK_NOTE_ALT }
+    },
+    {
+      id: 'energizer-aa16', cat: 'radio', icon: 'battery',
+      name: '에너자이저 알카라인 맥스 AA 건전지 16개입',
+      sub: '비상 라디오·손전등용 여분 건전지',
+      use: '라디오·손전등·소형 조명용 여분 건전지',
+      points: [
+        'AA 알카라인 16입 대용량',
+        '1인 3일 기준 여분 권장량에 한 팩이면 충분'
+      ],
+      caution: '기기에 꽂아 둔 채 두지 말고 분리 보관. 유통기한과 누액 여부를 6~12개월마다 확인. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '9,160원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhEjZcpdk', note: LINK_NOTE }
+    },
+    {
+      id: 'speedy-pb10000', cat: 'radio', icon: 'powerbank',
+      name: '스피디 슬림핏 PD 20W 보조배터리 10,000mAh + C타입 케이블',
+      sub: 'PD 20W 고속 충전 · C타입 케이블 포함 (SPE-B2PA10DPQ, 블랙)',
+      use: '정전 시 휴대폰·소형 기기 충전',
+      points: [
+        '10,000mAh·PD 20W 충전, C타입 케이블 포함',
+        '리뷰 5,776개·4.6(12-26 집계)',
+        'KC 인증번호는 확인 필요 — 구매 전 쿠팡 상세페이지의 ‘KC 인증’ 표기 확인'
+      ],
+      caution: 'KC 인증번호는 확인되지 않아 단정하지 않았습니다. 구매 전 상세페이지에서 KC 인증 표기를 확인하세요. 3~6개월마다 50~80% 충전 상태 점검, 차 안·직사광선·더운 곳은 피해 보관.',
+      price: '12,270원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhFHJ0yK4', note: LINK_NOTE }
+    },
+
+    /* ── 식수·식량 (4) ───────────────────────────────── */
+    {
+      id: 'samdasu-2l12', cat: 'food', icon: 'water',
+      name: '제주삼다수 그린 무라벨 2L × 12개',
+      sub: '국내 생산 생수 24L',
+      originBadge: '국산(국내 생산) · 중국산 제외',
+      use: '식수·조리용 물',
+      points: [
+        '국내 생산 생수(중국산 제외) 2L×12병 = 24L (원산지: 제주특별자치도 제주시 조천읍)',
+        '1인 3일 기준(2L 6~9병)에 여유 있게 담을 수 있는 구성'
+      ],
+      caution: '유통기한을 확인하고 6~12개월마다 돌려 쓰기. 직사광선을 피해 서늘한 곳에 보관.',
+      price: '12,220원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhxPFMcay', note: LINK_NOTE }
+    },
+    {
+      id: 'dongwon-tuna8', cat: 'food', icon: 'can',
+      name: '동원참치 라이트 스탠다드 85g × 8개',
+      sub: '조리 없이 먹는 캔 참치',
+      use: '조리 없이 먹는 비상식량(끼니)',
+      points: [
+        '열원 없이 바로 먹을 수 있는 캔 참치 8개',
+        '유통기한이 길고 리뷰가 꾸준함(추적 사이트별 7만~9만 개대 집계 · 로켓프레시)'
+      ],
+      caution: '유통기한 6~12개월마다 확인. 따개·숟가락도 함께 준비. 캔이 부풀거나 상했으면 버리기. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '13,060원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhzwseqtM', note: LINK_NOTE }
+    },
+    {
+      id: 'geumpung-cracker30', cat: 'food', icon: 'crackers',
+      name: '금풍제과 보리마을 찰보리건빵 30g × 30개',
+      sub: '조리 불필요 간식·끼니 대용 (찰보리)',
+      use: '조리 없이 먹는 비상식량·간식',
+      points: [
+        '30개입 대용량·낮은 단가',
+        '부피가 적어 가방·박스에 넣기 좋음 (찰보리 30g×30개 구성)'
+      ],
+      caution: '유통기한을 확인하고 습기를 피해 밀봉 보관. 물과 함께 먹기. 기본 보리건빵이 아닌 ‘찰보리건빵’ 판매분입니다. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '8,170원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhA3w5mmW', note: LINK_NOTE }
+    },
+    {
+      id: 'dryou-bar15', cat: 'food', icon: 'bar',
+      name: '닥터유 에너지바 40g × 15개',
+      sub: '당 충전·간편 식사 보조',
+      use: '간편 식사 대체·당 충전',
+      points: [
+        '15개입 낱개 포장',
+        '부피가 작아 비상 배낭에 넣기 좋음'
+      ],
+      caution: '유통기한 확인. 초콜릿 코팅 제품은 더운 곳에서 녹을 수 있어 서늘한 곳에 보관. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '10,900원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhCLhWCWG', note: LINK_NOTE }
+    },
+
+    /* ── 보온·구급·위생 (4) ──────────────────────────── */
+    {
+      id: 'foil-blanket10', cat: 'warm', icon: 'blanket',
+      name: '알뜰공식 비상용 보온 은박 담요 160×210cm, 10개',
+      sub: '체온 유지용 담요 10개입',
+      use: '정전·한파 시 체온 유지',
+      points: [
+        '1인 1장씩 쓸 수 있는 10개입(160×210cm)',
+        '가볍고 부피가 작아 담요·침낭 대체용'
+      ],
+      caution: '찢어지지 않게 보관. 1회용·재사용 여부는 상품 표기 확인. 어린아이 손이 닿지 않게. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '6,000원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhHiFMAvc', note: LINK_NOTE }
+    },
+    {
+      id: 'haruon-hotpack10', cat: 'warm', icon: 'hotpack',
+      name: '하루온 붙이는 핫팩 50g 10개입',
+      sub: '붙이는 파스형 핫팩 50g×10개',
+      use: '한파·정전 시 체온 유지',
+      points: [
+        '붙이는 파스형 50g×10개입',
+        '리뷰 9,999개 이상·평점 4.5(12-27 랭킹박스 집계)'
+      ],
+      caution: '맨살에 붙이지 말고 속옷 위에 붙이기. 잠잘 때 사용 금지, 개봉 후 공기에 닿으면 발열 시작. 유통기한 확인. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '7,980원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jDELn7o4Qu', note: '기존 확정 링크(2026-12-27 재확인 정상) · 쿠팡 파트너스 링크 · 새 창으로 열립니다' }
+    },
+    {
+      id: 'hanyang-firstaid16', cat: 'warm', icon: 'firstaid',
+      name: '한양 구급함 세트 중형 16종',
+      sub: '가정용 기본 응급처치 세트',
+      use: '가정용 기본 응급처치',
+      points: [
+        '밴드·소독약 등 16종 구성의 중형 세트',
+        '현관·차량 등 한곳에 두고 바로 꺼내기 좋음'
+      ],
+      caution: '가정용 기본 응급처치용입니다. 복용 중인 처방약은 의사·약사와 상담해 별도 준비하세요. 6~12개월마다 내용물·유통기한 확인. 제조국·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '23,500원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhIHXOwLc', note: LINK_NOTE }
+    },
+    {
+      id: 'toilet-coagulant12', cat: 'warm', icon: 'toilet',
+      name: '응가맨 소변·대변 응고제 12세트 (화이트/가루형)',
+      sub: '단수·정전 시 간이 화장실용',
+      use: '단수·정전 시 화장실 냄새·오염 방지',
+      points: [
+        '응고제 12세트 구성(화이트 가루형)',
+        '비닐봉투와 함께 쓰면 냄새·오염을 줄일 수 있음'
+      ],
+      caution: '비닐봉투·휴지와 함께 준비. 어린이 손이 닿지 않는 곳에 보관. 제조국·성분은 구매 전 쿠팡 상세페이지에서 확인하세요.',
+      price: '20,400원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhKh5UKJ2', note: LINK_NOTE }
+    },
+
+    /* ── 완제품 키트 (2) ─────────────────────────────── */
+    {
+      id: 'eden-survival12', cat: 'kit', icon: 'toolkit',
+      name: '에덴샵 서바이벌 12종 생존키트',
+      sub: '소형 도구 중심 보조 키트 · 무료배송(판매자배송)',
+      use: '대피용 소형 도구 보조 키트',
+      points: [
+        '12종 소형 도구 구성(접이식 칼·좌석벨트 커터·유리망치·휘슬·나침반·파이어스틱 팔찌·미니 손전등·은박담요 등)',
+        '리뷰 662개·4.5(추적 사이트 집계 · 최신 수치는 확인 필요)'
+      ],
+      caution: '가방 형태가 아니며 상비약(구급용품)·물·식량은 포함되지 않습니다. 배낭·생수·식량과 함께 구성하고 구성품 목록은 상세페이지에서 확인. 로켓배송이 아닌 판매자배송(무료배송)입니다.',
+      price: '26,060원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOhLPzBHYi', note: LINK_NOTE }
+    },
+    {
+      id: 'itempick-bag30l', cat: 'kit', icon: 'backpack',
+      name: '등산 캠핑 필수템 — 재난 가방 안전 생존 키트 36종류',
+      sub: '36종류 완제품 생존 키트 · 로켓배송',
+      use: '대피용 완제품 생존 키트',
+      points: [
+        '36종류 구성의 완제품 생존 키트(상세 구성품·용량·무게는 구매 전 상세페이지에서 확인)',
+        '원 아이템픽 19종 생존가방(69,000원)은 판매자 요청으로 제휴 링크가 제한되어 국내 로켓배송 동종으로 대체'
+      ],
+      caution: '구성품 목록과 가방 형태·크기는 상세페이지에서 확인하세요. 물·식량·보조배터리·상비약은 별도로 챙기세요. 리뷰 수·제조국은 확인 필요.',
+      price: '52,280원',
+      priceNote: PRICE_NOTE,
+      link: { url: 'https://link.coupang.com/a/jOh70TYnlI', note: LINK_NOTE_ALT }
+    }
+  ];
+
+  var CAT_LABEL = { radio: '라디오·전원', food: '식수·식량', warm: '보온·구급·위생', kit: '완제품 키트' };
+  var DAYS = [3, 7, 30];
+  var STORAGE_KEY = 'emergencyPrepCalcV1';
+
+  var ICONS = {
+    radio: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-4"/><circle cx="8" cy="14" r="2.5"/><path d="M13.5 12.5h5M13.5 15.5h5"/>',
+    crank: '<rect x="3" y="8" width="16" height="12" rx="2"/><path d="M6.5 8l8-4"/><circle cx="7.5" cy="14" r="2.3"/><path d="M12 13h4M12 16h4"/><path d="M19 12h1.5a1 1 0 0 1 1 1v2"/>',
+    lantern: '<path d="M8 8V4h8v4"/><rect x="6" y="8" width="12" height="12" rx="2"/><path d="M12 3v1"/><circle cx="12" cy="14" r="3"/><path d="M9 20v1M15 20v1"/>',
+    battery: '<rect x="8" y="6" width="8" height="15" rx="1.6"/><path d="M10.5 3.5h3V6h-3z"/><path d="M12 10v6M9 13h6"/>',
+    powerbank: '<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M10 3h4v2h-4z"/><path d="M12.8 8.5L10.2 13h2.4l-1 3.5 3-5h-2.4z" fill="currentColor" stroke="none"/>',
+    water: '<path d="M10 3h4v2.5l2 2V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V7.5l2-2z"/><path d="M8 12h8M8 16h8"/>',
+    can: '<rect x="6" y="6" width="12" height="14" rx="2"/><ellipse cx="12" cy="6" rx="6" ry="2"/><path d="M6 10h12M6 16h12"/>',
+    crackers: '<rect x="5" y="5" width="14" height="14" rx="2.5"/><circle cx="9" cy="9" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="9" r=".95" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r=".95" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".95" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".95" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r=".95" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r=".95" fill="currentColor" stroke="none"/>',
+    bar: '<rect x="3.5" y="8" width="17" height="8" rx="3"/><path d="M8 8v8M12 8v8M16 8v8"/>',
+    blanket: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10c2.7 1.5 5.3-1.5 8 0s5.3 1.5 8 0M4 14c2.7 1.5 5.3-1.5 8 0s5.3 1.5 8 0"/>',
+    hotpack: '<rect x="6" y="4" width="12" height="16" rx="3"/><path d="M9.5 16c-.8-1.3.8-2.2 0-3.5s.8-2.2 0-3.5M12 16c-.8-1.3.8-2.2 0-3.5s.8-2.2 0-3.5M14.5 16c-.8-1.3.8-2.2 0-3.5s.8-2.2 0-3.5"/>',
+    firstaid: '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10.5v6M9 13.5h6"/>',
+    toilet: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M12 10c-1.2 1.5-2 2.5-2 3.8a2 2 0 0 0 4 0c0-1.3-.8-2.3-2-3.8z"/>',
+    toolkit: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><rect x="10" y="11.5" width="4" height="3" rx="1"/>',
+    backpack: '<path d="M7 9a5 5 0 0 1 10 0v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><rect x="9.5" y="13" width="5" height="4.5" rx="1"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2.5l2.2 11h10.6l1.7-7H6.5"/>',
+    shield: '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
+    people: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M17 11h4M19 9v4"/>'
+  };
+
+  function svgIcon(name, cls) {
+    var body = ICONS[name] || ICONS.radio;
+    return '<svg class="' + (cls || 'ico') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ── State ─────────────────────────────────────────── */
+  var state = {
+    people: 3,
+    days: 3,
+    extras: { infant: false, senior: false, pet: false },
+    checks: {}
+  };
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      if (typeof s.people === 'number' && s.people >= 1 && s.people <= 6 && Math.floor(s.people) === s.people) state.people = s.people;
+      if (DAYS.indexOf(s.days) !== -1) state.days = s.days;
+      if (s.extras && typeof s.extras === 'object') {
+        ['infant', 'senior', 'pet'].forEach(function (k) {
+          if (typeof s.extras[k] === 'boolean') state.extras[k] = s.extras[k];
+        });
+      }
+      if (s.checks && typeof s.checks === 'object') {
+        state.checks = {};
+        Object.keys(s.checks).forEach(function (k) {
+          if (s.checks[k] === true) state.checks[k] = true;
+        });
+      }
+    } catch (e) { /* localStorage 사용 불가 시 기본값 유지 */ }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* 저장소를 쓸 수 없어도 계산은 그대로 동작 */ }
+  }
+
+  /* ── Calculation ───────────────────────────────────── */
+  function roundUpTo(n, step) { return Math.ceil(n / step) * step; }
+
+  function calc() {
+    var p = state.people;
+    var d = state.days;
+    var periodFactor = d <= 3 ? 1 : (d <= 7 ? 1.5 : 3);
+
+    var waterMinL = p * d * 2;
+    var waterMaxL = p * d * 3;
+    var waterMinB = Math.ceil(waterMinL / 2);
+    var waterMaxB = Math.ceil(waterMaxL / 2);
+
+    var mealsMin = p * d * 3;
+    var mealsMax = p * d * 4;
+
+    var aa = Math.max(8, roundUpTo((p * 4 + 4) * periodFactor, 4));
+    var aaPacks = Math.max(1, Math.ceil(aa / 16));
+
+    var powerBanks = Math.max(1, Math.ceil((p * d) / 4));
+    var blankets = p;
+    var blanketPacks = Math.max(1, Math.ceil(blankets / 10));
+    var hotPacks = p * d;
+    var hotPackPacks = Math.max(1, Math.ceil(hotPacks / 10));
+
+    var wipesMin = p * d * 2;
+    var wipesMax = p * d * 4;
+    var masksMin = p * d;
+    var masksMax = p * d * 2;
+    var toiletTimes = p * d;
+    var toiletSets = Math.max(1, Math.ceil(toiletTimes / 12));
+    var flashlights = p >= 4 ? 2 : 1;
+
+    return {
+      p: p, d: d,
+      waterMinL: waterMinL, waterMaxL: waterMaxL, waterMinB: waterMinB, waterMaxB: waterMaxB,
+      mealsMin: mealsMin, mealsMax: mealsMax,
+      aa: aa, aaPacks: aaPacks,
+      powerBanks: powerBanks,
+      blankets: blankets, blanketPacks: blanketPacks,
+      hotPacks: hotPacks, hotPackPacks: hotPackPacks,
+      wipesMin: wipesMin, wipesMax: wipesMax,
+      masksMin: masksMin, masksMax: masksMax,
+      toiletTimes: toiletTimes, toiletSets: toiletSets,
+      flashlights: flashlights
+    };
+  }
+
+  /* ── Render calculator ─────────────────────────────── */
+  function renderControls() {
+    $('people-value').textContent = state.people + '명';
+    $('people-minus').disabled = state.people <= 1;
+    $('people-plus').disabled = state.people >= 6;
+    var pills = document.querySelectorAll('.pill-btn');
+    for (var i = 0; i < pills.length; i++) {
+      var on = Number(pills[i].getAttribute('data-people')) === state.people;
+      pills[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var segs = document.querySelectorAll('.seg-btn');
+    for (var j = 0; j < segs.length; j++) {
+      var onDay = Number(segs[j].getAttribute('data-days')) === state.days;
+      segs[j].setAttribute('aria-pressed', onDay ? 'true' : 'false');
+    }
+    $('extra-infant').checked = state.extras.infant;
+    $('extra-senior').checked = state.extras.senior;
+    $('extra-pet').checked = state.extras.pet;
+  }
+
+  function renderResults() {
+    var c = calc();
+    $('result-badge').textContent = c.p + '인 · ' + c.d + '일 기준';
+
+    var firstAidSub = '가정용 기본 응급처치용';
+    if (state.extras.senior) firstAidSub = '가정용 기본 · 처방약은 별도';
+    else if (state.extras.infant) firstAidSub = '가정용 기본 · 영유아용은 별도';
+
+    var hygieneSub = '물티슈 ' + c.wipesMin + '~' + c.wipesMax + '매 · 마스크 ' + c.masksMin + '~' + c.masksMax + '장';
+
+    var tiles = [
+      { icon: 'water', label: '생수', value: c.waterMinL + '~' + c.waterMaxL + ' L', sub: '2L ' + c.waterMinB + '~' + c.waterMaxB + '병 · 1인 1일 2~3L' },
+      { icon: 'can', label: '조리 불필요 식량', value: c.mealsMin + '끼', sub: '1인 1일 3끼 기준 · 여유 시 ' + c.mealsMax + '끼' },
+      { icon: 'battery', label: 'AA 건전지 여분', value: '약 ' + c.aa + '알', sub: '16입 ' + c.aaPacks + '팩 · 라디오·손전등용' },
+      { icon: 'powerbank', label: '보조배터리', value: c.powerBanks + '개', sub: '10,000mAh 기준 · KC 인증 확인' },
+      { icon: 'blanket', label: '은박담요', value: c.blankets + '장', sub: '1인 1장 · 10입 ' + c.blanketPacks + '팩' },
+      { icon: 'hotpack', label: '핫팩', value: '약 ' + c.hotPacks + '개', sub: '1인 1일 1개 · 10입 ' + c.hotPackPacks + '팩' },
+      { icon: 'firstaid', label: '구급함', value: '1세트', sub: firstAidSub },
+      { icon: 'toilet', label: '위생용품', value: '응고제 ' + c.toiletTimes + '회분', sub: hygieneSub }
+    ];
+
+    var html = '';
+    for (var i = 0; i < tiles.length; i++) {
+      var t = tiles[i];
+      html += '<div class="stat">' +
+        '<span class="stat-icon">' + svgIcon(t.icon) + '</span>' +
+        '<span class="stat-label">' + esc(t.label) + '</span>' +
+        '<span class="stat-value">' + esc(t.value) + '</span>' +
+        '<span class="stat-sub">' + esc(t.sub) + '</span>' +
+        '</div>';
+    }
+    $('stat-grid').innerHTML = html;
+
+    var note = '계산 기준: 생수 1인 1일 2~3L · 조리 불필요 식량 1인 1일 3끼(여유 시 4끼) · AA 건전지 (4알×인원 + 4알)×기간 계수(3일 1 / 7일 1.5 / 30일 3) · 보조배터리(10,000mAh) 4인·일당 1개 · 핫팩 1인 1일 1개 · 은박담요 1인 1장. 실제 필요량은 가족 구성과 거주 환경에 맞게 조정하세요.';
+    if (c.d >= 30) note += ' 30일 대비에는 보조배터리 외에 태양광·차량 충전 등 다른 충전 수단도 함께 고려하세요.';
+    $('calc-note').textContent = note;
+  }
+
+  function buildChecklist() {
+    var c = calc();
+    var items = [
+      { id: 'water', title: '생수 (국내 생산)', detail: '최소 ' + c.waterMinL + 'L (2L ' + c.waterMinB + '병) ~ 권장 ' + c.waterMaxL + 'L (2L ' + c.waterMaxB + '병) · 1인 1일 2~3L' },
+      { id: 'food', title: '조리 불필요 식량', detail: c.mealsMin + '끼 (여유 시 ' + c.mealsMax + '끼) · 참치·건빵·에너지바 등' },
+      { id: 'radio', title: '비상 라디오 (AM/FM)', detail: '1대 · KBS 1라디오 재난방송 청취용' },
+      { id: 'aa', title: 'AA 건전지 여분', detail: '약 ' + c.aa + '알 (16입 ' + c.aaPacks + '팩) · 본체에 꽂아 두지 말고 분리 보관' },
+      { id: 'powerbank', title: '보조배터리 (10,000mAh 기준)', detail: c.powerBanks + '개 · KC 인증 확인 · 3개월마다 충전 점검' },
+      { id: 'blanket', title: '은박담요', detail: c.blankets + '장 (1인 1장) · 10입 ' + c.blanketPacks + '팩' },
+      { id: 'hotpack', title: '핫팩', detail: '약 ' + c.hotPacks + '개 (1인 1일 1개 기준 · 한파 시 2배까지) · 10입 ' + c.hotPackPacks + '팩' },
+      { id: 'firstaid', title: '구급함', detail: '1세트 · 가정용 기본 응급처치용 (처방약은 의사·약사와 상담해 별도 준비)' },
+      { id: 'wipes', title: '물티슈', detail: '약 ' + c.wipesMin + '~' + c.wipesMax + '매 (1인 1일 2~4매)' },
+      { id: 'masks', title: '마스크', detail: '약 ' + c.masksMin + '~' + c.masksMax + '장 (1인 1일 1~2장)' },
+      { id: 'toilet', title: '휴대용 화장실 응고제', detail: '약 ' + c.toiletTimes + '회분 · 12개입 ' + c.toiletSets + '세트 (비닐봉투·휴지 함께)' },
+      { id: 'flashlight', title: '손전등', detail: c.flashlights + '개 · 여분 건전지와 분리 보관' },
+      { id: 'docs', title: '현금(소액권)·신분증 사본·비상연락처 메모', detail: '1세트 · 가족 만날 장소도 미리 정해 두기' }
+    ];
+    if (state.extras.infant) {
+      items.push({ id: 'extra-infant', title: '영유아 용품', detail: '기저귀·분유/이유식·젖병·아기띠 등 별도 준비' });
+    }
+    if (state.extras.senior) {
+      items.push({ id: 'extra-senior', title: '어르신·처방약', detail: '복용 중인 처방약(의사·약사와 상담해 별도 준비)·안경·보청기 건전지' });
+    }
+    if (state.extras.pet) {
+      items.push({ id: 'extra-pet', title: '반려동물 용품', detail: '사료·식수·배변봉투·이동장·예방접종 기록' });
+    }
+    return items;
+  }
+
+  var visibleIds = [];
+
+  function updateProgress() {
+    var total = visibleIds.length;
+    var done = 0;
+    for (var i = 0; i < total; i++) {
+      if (state.checks[visibleIds[i]]) done++;
+    }
+    $('progress-count').textContent = done + ' / ' + total;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    $('progress-fill').style.width = pct + '%';
+    $('progress-bar').setAttribute('aria-valuenow', String(pct));
+  }
+
+  function renderChecklist() {
+    var items = buildChecklist();
+    var list = $('checklist');
+    var html = '';
+    visibleIds = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var checked = !!state.checks[it.id];
+      visibleIds.push(it.id);
+      html += '<li class="check-item' + (checked ? ' is-done' : '') + '">' +
+        '<label class="check-row">' +
+          '<input class="check-input" type="checkbox" data-check-id="' + esc(it.id) + '"' + (checked ? ' checked' : '') + '>' +
+          '<span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+          '<span class="check-body"><span class="check-title">' + esc(it.title) + '</span><span class="check-detail">' + esc(it.detail) + '</span></span>' +
+        '</label>' +
+      '</li>';
+    }
+    list.innerHTML = html;
+    updateProgress();
+  }
+
+  function onChecklistChange(e) {
+    var input = e.target;
+    if (!input || !input.classList || !input.classList.contains('check-input')) return;
+    var id = input.getAttribute('data-check-id');
+    if (!id) return;
+    if (input.checked) state.checks[id] = true;
+    else delete state.checks[id];
+    var li = input.closest('.check-item');
+    if (li) li.classList.toggle('is-done', input.checked);
+    saveState();
+    updateProgress();
+  }
+
+  function renderAll() {
+    renderControls();
+    renderResults();
+    renderChecklist();
+  }
+
+  /* ── Render products ───────────────────────────────── */
+  function productCard(p) {
+    var isActive = !!(p.link && p.link.url);
+    var status = isActive ? 'active' : 'pending';
+    var badges = '';
+    if (p.originBadge) {
+      badges += '<span class="origin-badge" data-origin="domestic">' + svgIcon('shield') + esc(p.originBadge) + '</span>';
+    }
+    var pointsHtml = '';
+    for (var i = 0; i < p.points.length; i++) {
+      pointsHtml += '<li>' + esc(p.points[i]) + '</li>';
+    }
+    var action;
+    if (isActive) {
+      action = '<a class="buy-btn is-active" href="' + esc(p.link.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-status="active">' +
+        svgIcon('cart') + '쿠팡에서 보기</a>' +
+        '<span class="card-action-note">' + esc(p.link.note || '쿠팡 파트너스 링크 · 새 창으로 열립니다') + '</span>';
+    } else {
+      action = '<button type="button" class="buy-btn is-pending" data-status="pending" disabled aria-disabled="true">링크 준비 중 (MRM 확인 후 연결)</button>' +
+        '<span class="card-action-note">링크가 확인되는 대로 연결됩니다. 지금은 눌러도 이동하지 않습니다.</span>';
+    }
+    return '<article class="card" data-id="' + esc(p.id) + '" data-cat="' + esc(p.cat) + '" data-status="' + status + '"' + (p.originBadge ? ' data-origin="domestic"' : '') + '>' +
+      '<div class="card-top">' +
+        '<span class="card-icon">' + svgIcon(p.icon) + '</span>' +
+        '<div class="card-tags"><span class="card-cat">' + esc(CAT_LABEL[p.cat] || p.cat) + '</span>' + badges + '</div>' +
+      '</div>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<p class="card-sub">' + esc(p.sub) + '</p>' +
+      '<dl class="card-meta">' +
+        '<div class="row"><dt>용도</dt><dd>' + esc(p.use) + '</dd></div>' +
+        '<div class="row"><dt>선정 포인트</dt><dd><ul>' + pointsHtml + '</ul></dd></div>' +
+        '<div class="row"><dt>보관·주의</dt><dd>' + esc(p.caution) + '</dd></div>' +
+      '</dl>' +
+      '<div class="card-price"><strong>' + esc(p.price) + '</strong><span>' + esc(p.priceNote) + '</span></div>' +
+      '<div class="card-action">' + action + '</div>' +
+    '</article>';
+  }
+
+  function renderProducts() {
+    var wrap = $('cards');
+    var html = '';
+    for (var i = 0; i < PRODUCTS.length; i++) html += productCard(PRODUCTS[i]);
+    wrap.innerHTML = html;
+
+    /* 필터 개수 라벨 자동 확인 */
+    var counts = { all: PRODUCTS.length };
+    PRODUCTS.forEach(function (p) { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+    var fbtns = document.querySelectorAll('.filter-btn');
+    for (var k = 0; k < fbtns.length; k++) {
+      var f = fbtns[k].getAttribute('data-filter');
+      var cEl = fbtns[k].querySelector('.filter-count');
+      if (cEl && counts[f] != null) cEl.textContent = String(counts[f]);
+    }
+  }
+
+  function applyFilter(filter) {
+    var fbtns = document.querySelectorAll('.filter-btn');
+    for (var i = 0; i < fbtns.length; i++) {
+      fbtns[i].setAttribute('aria-pressed', fbtns[i].getAttribute('data-filter') === filter ? 'true' : 'false');
+    }
+    var cards = document.querySelectorAll('#cards .card');
+    var shown = 0;
+    for (var j = 0; j < cards.length; j++) {
+      var match = filter === 'all' || cards[j].getAttribute('data-cat') === filter;
+      cards[j].hidden = !match;
+      if (match) shown++;
+    }
+    $('item-count').textContent = (filter === 'all' ? shown + '개 품목' : shown + '개 품목 표시 중');
+  }
+
+  /* ── Event wiring ──────────────────────────────────── */
+  function setPeople(n) {
+    n = Math.max(1, Math.min(6, n));
+    if (n === state.people) return;
+    state.people = n;
+    saveState();
+    renderControls();
+    renderResults();
+    renderChecklist();
+  }
+
+  function setDays(d) {
+    if (DAYS.indexOf(d) === -1 || d === state.days) return;
+    state.days = d;
+    saveState();
+    renderControls();
+    renderResults();
+    renderChecklist();
+  }
+
+  function init() {
+    loadState();
+    renderProducts();
+    renderAll();
+
+    $('people-minus').addEventListener('click', function () { setPeople(state.people - 1); });
+    $('people-plus').addEventListener('click', function () { setPeople(state.people + 1); });
+
+    var pills = document.querySelectorAll('.pill-btn');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].addEventListener('click', function () { setPeople(Number(this.getAttribute('data-people'))); });
+    }
+    var segs = document.querySelectorAll('.seg-btn');
+    for (var j = 0; j < segs.length; j++) {
+      segs[j].addEventListener('click', function () { setDays(Number(this.getAttribute('data-days'))); });
+    }
+    ['infant', 'senior', 'pet'].forEach(function (key) {
+      $('extra-' + key).addEventListener('change', function (e) {
+        state.extras[key] = !!e.target.checked;
+        saveState();
+        renderResults();
+        renderChecklist();
+      });
+    });
+
+    $('checklist').addEventListener('change', onChecklistChange);
+    $('reset-checks').addEventListener('click', function () {
+      state.checks = {};
+      saveState();
+      renderChecklist();
+    });
+
+    var fbtns = document.querySelectorAll('.filter-btn');
+    for (var k = 0; k < fbtns.length; k++) {
+      fbtns[k].addEventListener('click', function () {
+        applyFilter(this.getAttribute('data-filter'));
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
