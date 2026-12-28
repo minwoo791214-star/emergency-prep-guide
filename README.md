@@ -218,7 +218,7 @@ python3 -m http.server 8000
   - 섹션 제목 `📦 안전 올인원 한 번에 vs 각자 저렴하게 골라 담기`, 헤더 내비 `올인원` 링크(`#allinone`) 존재 ✅
   - 390px·1280px 모두 가로 넘침 0 (`scrollWidth == innerWidth`), `<img>` 0개·인라인 SVG만 사용 ✅
   - 콘솔 에러 0 / pageerror 0 / 실패 요청 0 / 외부 요청 0 ✅
-  - 스크린샷(`preview_v4_final_mobile.png`·`_top.png`, `preview_v4_allinone_mobile.png`, `preview_v4_cards_mobile.png`·`_desktop.png`, `preview_v4_final_desktop.png`·`_top.png`)을 직접 열어 확인 — 카드·버튼·비교표 깨짐·겹침 없음 ✅
+  - 검수용 스크린샷(로컬 보관, 저장소 미포함)을 직접 열어 확인 — 카드·버튼·비교표 깨짐·겹침 없음 ✅
 - 검수용 스크린샷은 저장소에 포함하지 않았습니다.
 - 임시 테스트 서버는 스크립트 종료와 함께 정리했고, 테스트 스크립트는 삭제했습니다.
 
