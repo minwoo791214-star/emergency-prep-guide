@@ -220,6 +220,7 @@
     .card[data-cat="food"] .card-icon{background:var(--green-50);color:var(--green-700)}
     .card[data-cat="warm"] .card-icon{background:var(--amber-50);color:var(--amber-600)}
     .card[data-cat="kit"] .card-icon{background:#eceffa;color:#4453a8}
+    .card[data-cat="gear"] .card-icon{background:#e7f0f8;color:var(--navy-700)}
     .card-tags{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
     .card-cat{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--navy-50);border:1px solid var(--line);padding:3px 9px;border-radius:999px;white-space:nowrap}
     .origin-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--green-700);background:var(--green-50);border:1px solid var(--green-200);border-radius:999px;padding:3px 9px;white-space:nowrap}
@@ -241,6 +242,8 @@
     .buy-btn .ico{width:17px;height:17px}
     .buy-btn.is-active{background:var(--amber-500);color:#231400;box-shadow:0 2px 0 var(--amber-600)}
     .buy-btn.is-active:hover{filter:brightness(.97)}
+    .buy-btn.is-alt{background:#fff;color:var(--navy-800);border:1px solid var(--line);box-shadow:none;min-height:42px;font-size:13px;padding:8px 12px}
+    .buy-btn.is-alt:hover{background:var(--navy-50)}
     .card-action-note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.45}
     .empty-msg{padding:26px;text-align:center;color:var(--muted);font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:14px}
     @media (min-width:620px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -565,6 +568,28 @@
     </div>
   </section>
 
+  <!-- 추가 확정 비상 대비 · 간편 구매 품목 (2026-12-31 추가) -->
+  <section class="section" id="extra" aria-labelledby="extra-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">STEP 2.7 · 추가 확정 품목 7종</span>
+        <h2 id="extra-title">추가 비상 대비 · 간편 구매 품목</h2>
+        <p class="section-desc">앞의 추천 15종에 더해 <strong>2026-12-30 리뷰·인기순으로 최종 확정한 7종</strong>입니다. 가격은 <strong>2026.12.29~30 추적 기록 기준</strong> 참고가이며, 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인하세요.</p>
+      </div>
+
+      <div class="disclosure-box" role="note" aria-label="쿠팡 파트너스 대가성 고지 (추가 품목 섹션)">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+        <span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+      </div>
+
+      <div class="cards" id="extra-cards"></div>
+      <noscript>
+        <p class="empty-msg">추가 품목 카드는 JavaScript를 켜야 표시됩니다.</p>
+      </noscript>
+      <p class="section-desc" style="margin-top:12px">※ 표시 가격은 2026.12.29~30 추적 기록 기준 참고가이며(핫앤쿡 발열도시락 2026.12.21~27, 대한 물통 2026.12.28~29, 스타벅스 2026.12.30), 쿠폰·와우회원가·카드할인·재고에 따라 달라질 수 있습니다. 실시간 재고·품절 여부는 단정하지 않았으니 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인하세요. ‘중국산 제외’ 원산지 기준은 생수에만 적용했고, 이 7종에는 적용하지 않았습니다.</p>
+    </div>
+  </section>
+
   <!-- Tips -->
   <section class="section" id="tips" aria-labelledby="tips-title">
     <div class="wrap">
@@ -677,6 +702,7 @@
             <p>15개 품목 모두 쿠팡 파트너스(<strong>AF4237168</strong>) 단축 링크가 연결되어 있고, ‘쿠팡에서 보기’ 버튼을 누르면 새 창으로 쿠팡 상품 페이지가 열립니다. 2026-12-27 09:01(KST)과 2026-12-28 18:46(KST) 모든 링크의 302 리다이렉트 대상과 lptag=AF4237168을 확인했습니다. 9번 스피디 보조배터리는 KC 인증번호(<strong>YU10856-22003E · ZU101611-26011</strong>, 안전인증 조회 기준)를 확인했으며, 실시간 품절 여부와 함께 구매 전 상세페이지에서 한 번 더 확인해 주세요.</p>
             <p><strong>안전 올인원 조합 2가지</strong>는 모두 <strong>국내 로켓배송 + KC 확인</strong> 제품만 골랐습니다. ① <strong>라디오+전원 풀세트</strong> — 마지노라인 PS-R1100(69,000원 · KC 적합 <strong>R-R-Eeu-WB-2</strong>, 파생모델 PS-R1100·RH-R1100) + 스피디 슬림핏 보조배터리 10,000mAh(12,270원 · KC 인증 <strong>YU10856-22003E · ZU101611-26011</strong>) + 한양 구급함 16종(23,500원) + 에너자이저 AA 16개입(9,160원) = 라디오+보조배터리 81,270원, 풀세트 113,930원. ② <strong>예산 절약 최저가 핵심 3종</strong> — 코비 CXPR30(15,820원) + 스피디 보조배터리(12,270원) + 에너자이저 AA(9,160원) = 37,250원(구급함까지 60,750원). 가격은 2026.12.24~27 추적 기록 기준 참고가이며, KC 표기와 실제 가격·재고는 구매 전 상세페이지에서 확인해 주세요.</p>
             <p>2번(원 SUKI)·15번(원 아이템픽 19종)은 판매자 요청으로 제휴 링크 생성이 제한되어, 3번(원 AKRUA)은 해외배송(로켓직구)이라 국내 로켓배송 동종 상품으로 대체했습니다.</p>
+            <p>추가 <strong>비상 대비 · 간편 구매 품목 7종</strong>(광동 밀싹 보리차·Aesero 초경량 등산배낭 40L·목우촌 생생 육포·CTM 야전 생존 키트 14종·핫앤쿡 발열도시락 5종·대한 접이식 물통 15L·스타벅스 아메리카노 스틱 50개입)은 <strong>2026.12.29~30 추적 기록 기준</strong> 참고가이며, 2026-12-31 23:18(KST) 7개 링크와 대안 2개(웅진 하늘보리 1.5L×12, Aesero 40L 26,800원) 모두 302 리다이렉트와 lptag=AF4237168을 확인했습니다. 카누·맥심 아메리카노는 링크 생성이 제한되어 스타벅스 제품으로 대체했습니다.</p>
           </div>
         </details>
         <details>
@@ -704,6 +730,7 @@
           <p>· 이 페이지의 비축량은 일반 가정의 3일·7일·30일 준비를 돕기 위한 참고 추정치이며, 법적 기준이나 의학적 조언이 아닙니다. 실제 필요량은 가족 구성·거주 환경·지자체 안내에 맞게 조정하세요.</p>
           <p>· 의약품·구급함은 가정용 기본 응급처치용입니다. 복용 중인 처방약은 의사·약사와 상담해 별도로 준비하세요.</p>
           <p>· 가격·재고·구성은 2026.12.24~27(마지노라인 PS-R1100은 2026-12-16·12-22, 코비 CXPR30은 2026-12-25 기록 포함) 추적 기록 기준 참고가로 구매 시점에 변동될 수 있습니다. 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인해 주세요.</p>
+          <p>· 추가 비상 대비 · 간편 구매 품목 7종의 가격·리뷰는 2026.12.29~30 추적 기록 기준 참고가이며(핫앤쿡 2026.12.21~27, 대한 물통 2026.12.28~29, 스타벅스 2026.12.30), 실시간 재고·품절 여부는 단정하지 않았습니다. 실제 가격·재고·배송은 쿠팡 상품 페이지에서 확인해 주세요.</p>
           <p>· 이 페이지는 회원가입·서버 전송·쿠키 추적이 없으며, 계산기 설정과 체크 상태는 사용 중인 브라우저에만 저장됩니다.</p>
         </div>
         <p class="disclosure-inline">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -969,6 +996,117 @@
     }
   ];
 
+  /* ── 추가 확정 품목 7종 (2026-12-31 · 민우님 2026-12-30 리뷰·인기순 최종 확정) ──
+     쿠팡 파트너스 AF4237168 단축 링크 · 2026-12-31 23:18 KST curl -sI 전수 302·lptag 확인
+     - 가격: 2026.12.29~30 외부 가격 추적 기록 기준 참고가(쿠팡 상세페이지 직접 확인 불가)
+     - 링크 생성 제한·미확정 상품은 넣지 않음
+     - ‘중국산 제외’ 배지는 생수(제주 삼다수)에만 유지, 이 7종에는 붙이지 않음
+     - alt 는 같은 품목의 대안 상품 링크(있을 때만) */
+  var EXTRA_PRICE_NOTE = '2026.12.29~30 추적 기록 기준 · 변동 가능';
+  var EXTRA_PRODUCTS = [
+    {
+      id: 'gwangdong-barley20', cat: 'food', icon: 'water',
+      name: '광동 밀싹 보리차, 500ml × 20개',
+      sub: '보리차 20병(10L) · 로켓배송',
+      use: '식수 대용 · 물 대신 마실 보리차',
+      points: [
+        '500ml × 20개(10L) 구성 · 로켓배송 · 리뷰 18,044개(2026-12-29 추적 기록)',
+        '판매처 표기 원산지 국내산 — 원료·제조원 상세 표기는 구매 전 상세페이지에서 확인'
+      ],
+      caution: '가격·리뷰는 추적 기록 기준이며 실시간 재고·품절 여부는 단정하지 않았습니다. 유통기한·원산지 표기는 구매 전 쿠팡 상세페이지에서 확인하세요.',
+      price: '14,690원',
+      priceNote: '2026.12.29 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jSujiwbBuK', note: LINK_NOTE },
+      alt: { label: '대안 보기 — 웅진 하늘보리 1.5L × 12개 · 15,000원', url: 'https://link.coupang.com/a/jSuihOdw2m', note: '대안 상품 · 쿠팡 파트너스 링크 · 새 창으로 열립니다' }
+    },
+    {
+      id: 'aesero-backpack40l', cat: 'gear', icon: 'backpack',
+      name: 'Aesero 초경량 등산배낭 40L (레인커버 증정)',
+      sub: '방수 코팅 나일론 빈 배낭 · 40L · 레인커버 포함',
+      use: '비상·대피용 빈 배낭 (물·식량·도구를 직접 채워 넣는 가방)',
+      points: [
+        '40L 대용량 빈 배낭(완제품 키트 아님) · 레인커버 증정 · 상품정보 고시 소재 “방수 코팅 나일론”',
+        '리뷰 204개 · ★4.7 · 쿠팡판매자로켓 · 원산지 중국(OEM)'
+      ],
+      caution: '소재는 상품정보 고시 기준 ‘방수 코팅 나일론’이고 레인커버가 포함됩니다. 가방 안의 물·식량·도구는 별도로 챙기세요. 실제 방수 성능·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '25,200원',
+      priceNote: '2026.12.29 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jSt66cHoXt', note: LINK_NOTE },
+      alt: { label: '대안 보기 — Aesero 40L 레인커버 증정 · 26,800원', url: 'https://link.coupang.com/a/jSt59sMIsm', note: '대안 상품(로켓배송) · 쿠팡 파트너스 링크 · 새 창으로 열립니다' }
+    },
+    {
+      id: 'mokuchon-jerky3', cat: 'food', icon: 'bar',
+      name: '목우촌 생생 육포 오리지널, 30g × 3개',
+      sub: '닭가슴살 육포(닭고기 국산) · HACCP · 로켓배송',
+      use: '조리 없이 먹는 비상식량·간식',
+      points: [
+        '닭가슴살 육포(닭고기 국산) · HACCP · 30g × 3개 낱개 포장',
+        '로켓배송 · 리뷰 175개(2026-12-29 추적 기록)'
+      ],
+      caution: '쇠고기 육포가 아닌 닭가슴살 육포입니다. 원재료에 양념(산분해간장 일부 수입산 등)이 포함되어 있습니다. 유통기한·가격·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '6,460원',
+      priceNote: '2026.12.29 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jSukpE4rXE', note: LINK_NOTE }
+    },
+    {
+      id: 'ctm-survival-kit14', cat: 'kit', icon: 'toolkit',
+      name: 'CTM 야전 생존 키트 14종 (서바이벌 가방)',
+      sub: '재난·캠핑용 14종 소형 도구 키트 · 무료배송',
+      use: '대피용 소형 도구 보조 키트',
+      points: [
+        '14종 구성의 소형 생존 도구 키트(가방 형태) · 무료배송(판매자배송)',
+        '원산지 중국(OEM) · 리뷰 수는 추적 사이트에 표시되지 않아 확인 필요'
+      ],
+      caution: '상세 구성품 목록·크기·무게는 구매 전 상세페이지에서 확인하세요. 물·식량·상비약은 별도로 챙기세요. 실시간 재고는 단정하지 않았습니다.',
+      price: '19,900원',
+      priceNote: '2026.12.29 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jSuq9htdhk', note: LINK_NOTE }
+    },
+    {
+      id: 'hotncook-meal5', cat: 'food', icon: 'can',
+      name: '핫앤쿡 발열도시락·발열전투식량 5종 세트',
+      sub: '찬물 비화식 발열도시락 5종(쇠고기·제육·김치비빔밥·라면애밥 짬뽕맛·김치찌개)',
+      use: '불 없이 찬물로 데워 먹는 비상식량',
+      points: [
+        '쇠고기 + 제육 + 김치비빔밥 + 라면애밥(짬뽕맛) + 김치찌개 각 1개, 5종 묶음',
+        '찬물만 부으면 발열팩으로 데워지는 비화식 · 실온 보관 즉석완조리식품',
+        '리뷰 수·재고는 추적 사이트에서 확인되지 않음'
+      ],
+      caution: '무료배송(판매자배송) 계열입니다. 유통기한·구성·리뷰는 구매 전 상세페이지에서 확인하세요.',
+      price: '25,900원',
+      priceNote: '2026.12.21~27 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jSud9nevlY', note: LINK_NOTE }
+    },
+    {
+      id: 'daehan-waterjug15l', cat: 'food', icon: 'water',
+      name: '대한 접이식 원형 자바라 캠핑 물통 15L, 투명, 1개',
+      sub: '접이식 급수 물통 15L · 로켓배송',
+      use: '단수·정전 시 물 저장·급수용',
+      points: [
+        '15L 접이식 원형 자바라 물통 · 로켓배송 · 리뷰 1,032개(15L 기준, 2026-12-28 기록)',
+        '접어서 부피를 줄일 수 있어 보관·이동이 편함'
+      ],
+      caution: '용량이 15L로 20L형보다 작습니다. 물을 채우면 무거우니 바닥에 두고 사용하세요. 실시간 재고·가격은 구매 전 상세페이지에서 확인하세요.',
+      price: '5,450원',
+      priceNote: '2026.12.28~29 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jSuy4AD8r6', note: LINK_NOTE }
+    },
+    {
+      id: 'starbucks-americano50', cat: 'food', icon: 'cup',
+      name: '스타벅스 미디엄 로스트 아메리카노 스틱 원두커피믹스, 1.1g × 50개입',
+      sub: '스틱형 블랙 아메리카노(설탕·프림 무첨가) · 로켓배송',
+      use: '정전·한파 때 따뜻한 물 한 잔으로 마시는 커피',
+      points: [
+        '커피 100%(인스턴트커피 · 원두 스페인산) · 1.1g × 50개입 · 네슬레코리아 제조·판매',
+        '로켓배송 · 리뷰 약 39,568개 · ★4.7(2026-12-30 추적 기록)'
+      ],
+      caution: '카누·맥심 아메리카노는 쿠팡 파트너스 링크 생성이 제한되어, 같은 조건(스틱형 블랙 아메리카노·로켓배송)의 스타벅스 제품으로 대체했습니다. 가격·재고는 구매 전 상세페이지에서 확인하세요.',
+      price: '13,210원',
+      priceNote: '2026.12.30 추적 기록 기준 · 변동 가능',
+      link: { url: 'https://link.coupang.com/a/jT2lGNXfQy', note: LINK_NOTE }
+    }
+  ];
+
   /* ── 안전 올인원 조합 카드 2가지 (v4 · 2026-12-28) ──────────────
      민우님 결정: 국내 로켓배송 + KC 적합 확인이 가능한 상품만으로 구성.
      ① 안전 풀세트: 마지노라인 PS-R1100(69,000 · KC R-R-Eeu-WB-2)
@@ -1058,7 +1196,8 @@
     shield: '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
     lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
-    people: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M17 11h4M19 9v4"/>'
+    people: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M17 11h4M19 9v4"/>',
+    cup: '<path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 9h2.3a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.5v2M12 3.5v2"/>'
   };
 
   function svgIcon(name, cls) {
@@ -1312,6 +1451,11 @@
     var action = '<a class="buy-btn is-active" href="' + esc(p.link.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-status="active">' +
         svgIcon('cart') + '쿠팡에서 보기</a>' +
         '<span class="card-action-note">' + esc(p.link.note || '쿠팡 파트너스 링크 · 새 창으로 열립니다') + '</span>';
+    if (p.alt) {
+      action += '<a class="buy-btn is-alt" href="' + esc(p.alt.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-status="active">' +
+        svgIcon('cart') + esc(p.alt.label) + '</a>' +
+        '<span class="card-action-note">' + esc(p.alt.note || '대안 상품 · 쿠팡 파트너스 링크 · 새 창으로 열립니다') + '</span>';
+    }
     return '<article class="card" data-id="' + esc(p.id) + '" data-cat="' + esc(p.cat) + '" data-status="active"' + (p.originBadge ? ' data-origin="domestic"' : '') + '>' +
       '<div class="card-top">' +
         '<span class="card-icon">' + svgIcon(p.icon) + '</span>' +
@@ -1376,6 +1520,14 @@
       var cEl = fbtns[k].querySelector('.filter-count');
       if (cEl && counts[f] != null) cEl.textContent = String(counts[f]);
     }
+  }
+
+  function renderExtraProducts() {
+    var wrap = $('extra-cards');
+    if (!wrap) return;
+    var html = '';
+    for (var i = 0; i < EXTRA_PRODUCTS.length; i++) html += productCard(EXTRA_PRODUCTS[i]);
+    wrap.innerHTML = html;
   }
 
   function applyFilter(filter) {
@@ -1501,6 +1653,7 @@
   function init() {
     loadState();
     renderProducts();
+    renderExtraProducts();
     renderAllInOne();
     renderCompare();
     renderCombo();
